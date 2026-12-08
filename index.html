@@ -228,86 +228,201 @@
 <script src="js/main.js"></script>
 </body>
 
-  <!-- ====== DOWNLOAD BUTTON - START ====== -->
+      <!-- ====== POPUP PASANG APLIKASI (KANAN BAWAH) - START ====== -->
 <style>
-  #dlBtn{position:fixed;top:14px;right:14px;z-index:99999;display:flex;align-items:center;gap:6px;padding:10px 16px;background:linear-gradient(135deg,#4facfe,#00c6ff);color:#fff;border:none;border-radius:50px;font:bold 14px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(79,172,254,.45);transition:.25s}
-  #dlBtn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(79,172,254,.6)}
-  #dlPop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100000;justify-content:center;align-items:center;padding:16px;font-family:Arial,sans-serif}
-  #dlPop.on{display:flex}
-  #dlPop .box{background:#fff;padding:28px 24px;border-radius:16px;max-width:340px;width:100%;text-align:center;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:dlUp .3s ease}
-  @keyframes dlUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-  #dlPop .x{position:absolute;top:10px;right:10px;width:30px;height:30px;border:none;background:#f1f1f1;border-radius:50%;cursor:pointer;font-size:15px;color:#666}
-  #dlPop .x:hover{background:#e0e0e0}
-  #dlPop .ico{font-size:40px;margin-bottom:8px}
-  #dlPop h2{font-size:20px;margin:0 0 6px;color:#222}
-  #dlPop p{font-size:13px;color:#777;margin:0 0 18px}
-  #dlGo{width:100%;padding:13px 0;background:linear-gradient(135deg,#4facfe,#00c6ff);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;transition:.2s}
-  #dlGo:hover{box-shadow:0 6px 16px rgba(0,198,255,.4)}
-  #dlGo:disabled{opacity:.7;cursor:wait}
-  #dlPr{display:none;margin-top:14px}
-  #dlPr.on{display:block}
-  #dlPr .tr{height:8px;background:#e8e8e8;border-radius:4px;overflow:hidden}
-  #dlPr .br{height:100%;width:0;background:linear-gradient(90deg,#4facfe,#00c6ff);transition:width .3s}
-  #dlPr .tx{font-size:12px;color:#777;margin-top:6px}
-  @media(max-width:480px){#dlBtn{top:10px;right:10px;padding:8px 14px;font-size:13px}}
+  #appInstallBanner {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 440px; /* Lebar disesuaikan dengan gambar */
+    max-width: calc(100vw - 32px);
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0,0,0,0.04);
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    z-index: 999999;
+    
+    /* Animasi Awal (Sembunyi) */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  
+  #appInstallBanner.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* Ikon Aplikasi */
+  #appInstallBanner .banner-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: #1e1b4b; /* Warna biru gelap sesuai gambar */
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  #appInstallBanner .banner-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Konten Teks & Tombol */
+  #appInstallBanner .banner-content {
+    flex: 1;
+  }
+
+  #appInstallBanner .banner-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+    line-height: 1.3;
+    padding-right: 24px; /* Hindari tabrakan dengan tombol X */
+  }
+
+  #appInstallBanner .banner-desc {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 16px 0;
+    line-height: 1.4;
+  }
+
+  /* Area Tombol */
+  #appInstallBanner .banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Tombol Pasang (Oranye) */
+  #appInstallBanner .btn-install {
+    background: #fbbf24; /* Warna kuning oranye sesuai gambar */
+    color: #0f172a; /* Teks gelap */
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 24px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  
+  #appInstallBanner .btn-install:hover {
+    background: #f59e0b;
+  }
+
+  /* Tombol Nanti Saja */
+  #appInstallBanner .btn-later {
+    background: transparent;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s;
+  }
+  
+  #appInstallBanner .btn-later:hover {
+    color: #0f172a;
+  }
+
+  /* Tombol X (Close) */
+  #appInstallBanner .btn-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    transition: color 0.2s;
+  }
+  
+  #appInstallBanner .btn-close:hover {
+    color: #0f172a;
+  }
+
+  /* Tampilan Mobile */
+  @media (max-width: 480px) {
+    #appInstallBanner {
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      width: auto;
+      padding: 16px;
+    }
+    #appInstallBanner .banner-title {
+      font-size: 15px;
+    }
+    #appInstallBanner .banner-desc {
+      font-size: 13px;
+    }
+  }
 </style>
 
-<button id="dlBtn" onclick="dlOpen()">⬇ <span>Download Apk Adzanku V1.3</span></button>
-
-<div id="dlPop">
-  <div class="box">
-    <button class="x" onclick="dlClose()">✕</button>
-    <div class="ico">⬇</div>
-    <h2>Aplikasi AdzanKu di jamin aman dari virus</h2>
-    <!-- <p>File akan langsung terdownload otomatis</p> -->
-    <button id="dlGo" onclick="dlStart()">⬇ Download Sekarang</button>
-    <div id="dlPr"><div class="tr"><div class="br" id="dlBar"></div></div><div class="tx" id="dlTxt">0%</div></div>
+<div id="appInstallBanner">
+  <!-- GANTI SRC DENGAN LOGO APLIKASI ANDA -->
+  <div class="banner-icon">
+    <img src="assets/images/icon.png" alt="Icon">
   </div>
+  
+  <div class="banner-content">
+    <h3 class="banner-title">Pasang Aplikasi Adzanku</h3>
+    <p class="banner-desc">Aplikasi Adzanku Versi 1.5</p>
+    
+    <div class="banner-actions">
+      <!-- GANTI HREF DENGAN LINK DOWNLOAD APLIKASI ANDA -->
+      <a href="https://gofile.io/d/b16bf9c4-c33c-4405-99ca-920f03776bbb" target="_blank" class="btn-install" onclick="installApp(event)">Pasang</a>
+      <button class="btn-later" onclick="closeBanner()">Nanti saja</button>
+    </div>
+  </div>
+  
+  <button class="btn-close" onclick="closeBanner()">✕</button>
 </div>
 
 <script>
-// ====== GANTI 2 BARIS INI ======
-var URL_FILE = 'https://gofile.io/d/yLjh87my';
-var NAMA_FILE = 'Adzanku V 1.3.apk';
-// ==============================
+  // Fungsi untuk menutup banner
+  function closeBanner() {
+    document.getElementById('appInstallBanner').classList.remove('show');
+    // Simpan status agar tidak muncul terus saat pindah halaman (opsional)
+    sessionStorage.setItem('bannerClosed', 'true');
+  }
 
-var pop=document.getElementById('dlPop'),go=document.getElementById('dlGo'),
-    pr=document.getElementById('dlPr'),bar=document.getElementById('dlBar'),txt=document.getElementById('dlTxt');
+  // Fungsi saat tombol "Pasang" diklik
+  function installApp(e) {
+    // Jika Anda ingin memproses download via JS (blob), logikanya bisa ditaruh di sini.
+    // Untuk sekarang, kita biarkan tag <a> bekerja mengunduh file.
+    
+    // Tutup banner setelah 1 detik
+    setTimeout(closeBanner, 1000);
+  }
 
-function dlOpen(){pop.classList.add('on')}
-function dlClose(){pop.classList.remove('on')}
-pop.addEventListener('click',e=>{if(e.target===pop)dlClose()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')dlClose()});
-
-function dlStart(){
-  go.disabled=true;go.textContent='⏳ Mengunduh...';pr.classList.add('on');
-  fetch(URL_FILE).then(r=>{
-    if(!r.ok)throw 0;
-    var total=+r.headers.get('content-length')||0,load=0,
-        rd=r.body.getReader(),ch=[];
-    (function pump(){
-      return rd.read().then(res=>{
-        if(res.done){
-          var b=new Blob(ch,{type:'application/octet-stream'}),
-              u=URL.createObjectURL(b),a=document.createElement('a');
-          a.href=u;a.download=NAMA_FILE;document.body.appendChild(a);a.click();
-          document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(u),1500);
-          bar.style.width='100%';txt.textContent='✅ Selesai!';
-          go.textContent='✅ Download Lagi';go.disabled=false;return;
-        }
-        ch.push(res.value);load+=res.value.length;
-        if(total){var p=Math.round(load/total*100);
-          bar.style.width=p+'%';
-          txt.textContent=p+'% ('+(load/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MB)';
-        }else{txt.textContent=(load/1048576).toFixed(1)+' MB'}
-        return pump();
-      });
-    })();
-  }).catch(()=>{
-    location.href=URL_FILE;go.disabled=false;go.textContent='⬇ Download Sekarang';pr.classList.remove('on');
+  // Tampilkan popup saat halaman selesai dimuat
+  window.addEventListener('load', function() {
+    if (!sessionStorage.getItem('bannerClosed')) {
+      setTimeout(function() {
+        document.getElementById('appInstallBanner').classList.add('show');
+      }, 800); // Muncul setelah 0.8 detik
+    }
   });
-}
 </script>
-<!-- ====== DOWNLOAD BUTTON - END ====== -->
+<!-- ====== POPUP PASANG APLIKASI (KANAN BAWAH) - END ====== -->
   
 </html>
