@@ -228,168 +228,135 @@
 <script src="js/main.js"></script>
 </body>
 
-               <!-- ====== POPUP PASANG APLIKASI (KANAN BAWAH) - START ====== -->
+               <!-- ====== POPUP PASANG APLIKASI (SELALU MUNCUL) - START ====== -->
 <style>
   #appInstallBanner {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 440px; /* Lebar disesuaikan dengan gambar */
+    position: fixed; 
+    bottom: 24px; 
+    right: 24px; 
+    width: 440px; 
     max-width: calc(100vw - 32px);
-    background: #ffffff;
-    border-radius: 20px;
+    background: #ffffff; 
+    border-radius: 20px; 
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0,0,0,0.04);
-    padding: 18px 20px;
-    display: flex;
-    align-items: flex-start;
+    padding: 18px 20px; 
+    display: flex; 
+    align-items: flex-start; 
     gap: 16px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    z-index: 999999;
-    
-    /* Animasi Awal (Sembunyi) */
-    opacity: 0;
-    visibility: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    z-index: 999999; 
+    opacity: 0; 
+    visibility: hidden; 
     transform: translateY(20px);
     transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   
-  #appInstallBanner.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+  #appInstallBanner.show { 
+    opacity: 1; 
+    visibility: visible; 
+    transform: translateY(0); 
   }
-
-  /* Ikon Aplikasi */
+  
   #appInstallBanner .banner-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
-    background: #1e1b4b; /* Warna biru gelap sesuai gambar */
-    flex-shrink: 0;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
+    width: 56px; 
+    height: 56px; 
+    border-radius: 12px; 
+    background: #1e1b4b;
+    flex-shrink: 0; 
+    overflow: hidden; 
+    display: flex; 
+    align-items: center; 
     justify-content: center;
   }
   
-  #appInstallBanner .banner-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  #appInstallBanner .banner-icon img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
   }
-
-  /* Konten Teks & Tombol */
-  #appInstallBanner .banner-content {
-    flex: 1;
+  
+  #appInstallBanner .banner-content { flex: 1; }
+  
+  #appInstallBanner .banner-title { 
+    font-size: 16px; 
+    font-weight: 700; 
+    color: #0f172a; 
+    margin: 0 0 6px 0; 
+    padding-right: 24px; 
   }
-
-  #appInstallBanner .banner-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: #0f172a;
-    margin: 0 0 6px 0;
-    line-height: 1.3;
-    padding-right: 24px; /* Hindari tabrakan dengan tombol X */
+  
+  #appInstallBanner .banner-desc { 
+    font-size: 14px; 
+    color: #64748b; 
+    margin: 0 0 16px 0; 
+    line-height: 1.4; 
   }
-
-  #appInstallBanner .banner-desc {
-    font-size: 14px;
-    color: #64748b;
-    margin: 0 0 16px 0;
-    line-height: 1.4;
+  
+  #appInstallBanner .banner-actions { 
+    display: flex; 
+    align-items: center; 
+    gap: 16px; 
   }
-
-  /* Area Tombol */
-  #appInstallBanner .banner-actions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  /* Tombol Pasang (Oranye) */
+  
   #appInstallBanner .btn-install {
-    background: #fbbf24; /* Warna kuning oranye sesuai gambar */
-    color: #0f172a; /* Teks gelap */
-    font-size: 14px;
+    background: #fbbf24; 
+    color: #0f172a; 
+    font-size: 14px; 
     font-weight: 700;
-    padding: 8px 24px;
-    border: none;
-    border-radius: 20px;
+    padding: 8px 24px; 
+    border: none; 
+    border-radius: 20px; 
     cursor: pointer;
-    text-decoration: none;
-    transition: background 0.2s;
+    transition: background 0.2s; 
+    text-decoration: none; 
+    display: inline-block;
   }
   
-  #appInstallBanner .btn-install:hover {
-    background: #f59e0b;
-  }
-
-  /* Tombol Nanti Saja */
-  #appInstallBanner .btn-later {
-    background: transparent;
-    color: #64748b;
-    font-size: 14px;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    transition: color 0.2s;
+  #appInstallBanner .btn-install:hover { background: #f59e0b; }
+  
+  #appInstallBanner .btn-later { 
+    background: transparent; 
+    color: #64748b; 
+    font-size: 14px; 
+    font-weight: 600; 
+    border: none; 
+    cursor: pointer; 
   }
   
-  #appInstallBanner .btn-later:hover {
-    color: #0f172a;
-  }
-
-  /* Tombol X (Close) */
-  #appInstallBanner .btn-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    background: transparent;
-    border: none;
-    color: #94a3b8;
-    font-size: 20px;
-    cursor: pointer;
-    line-height: 1;
-    padding: 4px;
-    transition: color 0.2s;
+  #appInstallBanner .btn-close { 
+    position: absolute; 
+    top: 16px; 
+    right: 16px; 
+    background: transparent; 
+    border: none; 
+    color: #94a3b8; 
+    font-size: 20px; 
+    cursor: pointer; 
   }
   
-  #appInstallBanner .btn-close:hover {
-    color: #0f172a;
-  }
-
-  /* Tampilan Mobile */
   @media (max-width: 480px) {
-    #appInstallBanner {
-      bottom: 16px;
-      right: 16px;
-      left: 16px;
-      width: auto;
-      padding: 16px;
-    }
-    #appInstallBanner .banner-title {
-      font-size: 15px;
-    }
-    #appInstallBanner .banner-desc {
-      font-size: 13px;
+    #appInstallBanner { 
+      bottom: 16px; 
+      right: 16px; 
+      left: 16px; 
+      width: auto; 
+      padding: 16px; 
     }
   }
 </style>
 
 <div id="appInstallBanner">
-  <!-- GANTI SRC DENGAN LOGO APLIKASI ANDA -->
   <div class="banner-icon">
     <img src="assets/images/icon.png" alt="Icon">
   </div>
   
   <div class="banner-content">
-    <h3 class="banner-title">Pasang Aplikasi Adzanku</h3>
-    <p class="banner-desc">Aplikasi Adzanku Versi 1.5</p>
+    <h3 class="banner-title">Pasang Aplikasi AdzanKu</h3>
+    <p class="banner-desc">Aplikasi AdzaznKu Versi 1.5</p>
     
     <div class="banner-actions">
-      <!-- GANTI HREF DENGAN LINK DOWNLOAD APLIKASI ANDA -->
-      <a href="https://www.mediafire.com/file/3pup1o3ge95enhc/AdzanKu.apk/file" target="_blank" class="btn-install" onclick="installApp(event)">Pasang</a>
+      <!-- Pastikan file aplikasi.apk ada di folder yang sama dengan file HTML ini -->
+      <a href="assets/app/AdzanKu.apk" download class="btn-install" onclick="setTimeout(closeBanner, 1000)">Pasang</a>
       <button class="btn-later" onclick="closeBanner()">Nanti saja</button>
     </div>
   </div>
@@ -398,31 +365,18 @@
 </div>
 
 <script>
-  // Fungsi untuk menutup banner
+  // Fungsi menutup popup (hanya menyembunyikan saat itu saja)
   function closeBanner() {
     document.getElementById('appInstallBanner').classList.remove('show');
-    // Simpan status agar tidak muncul terus saat pindah halaman (opsional)
-    sessionStorage.setItem('bannerClosed', 'true');
   }
 
-  // Fungsi saat tombol "Pasang" diklik
-  function installApp(e) {
-    // Jika Anda ingin memproses download via JS (blob), logikanya bisa ditaruh di sini.
-    // Untuk sekarang, kita biarkan tag <a> bekerja mengunduh file.
-    
-    // Tutup banner setelah 1 detik
-    setTimeout(closeBanner, 1000);
-  }
-
-  // Tampilkan popup saat halaman selesai dimuat
-  window.addEventListener('load', function() {
-    if (!sessionStorage.getItem('bannerClosed')) {
-      setTimeout(function() {
-        document.getElementById('appInstallBanner').classList.add('show');
-      }, 800); // Muncul setelah 0.8 detik
-    }
+  // Munculkan popup SETIAP KALI halaman dibuka atau di-refresh
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      document.getElementById('appInstallBanner').classList.add('show');
+    }, 500); // Muncul setelah 0.5 detik
   });
 </script>
-<!-- ====== POPUP PASANG APLIKASI (KANAN BAWAH) - END ====== -->
+<!-- ====== POPUP PASANG APLIKASI - END ====== -->
   
 </html>
